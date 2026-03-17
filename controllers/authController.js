@@ -11,7 +11,7 @@ const { createState } = require('../utils/state')
 const stateStore = new Map()
 
 const initAuth = async (req, res) => {
-    const redirectUri = `http://localhost:${config.app_port}/auth/callback`
+    const redirectUri = `https://localhost:${config.app_port}/auth/callback`
     
     if (req.query.state) {
         stateStore.delete(req.query.state)
@@ -56,7 +56,7 @@ const initAuth = async (req, res) => {
 }
 
 const handleAuthCallback = async (req, res) => {
-    const redirectUri = `http://localhost:${config.app_port}/auth/callback`
+    const redirectUri = `https://localhost:${config.app_port}/auth/callback`
     if (!req.query.code || !req.query.state) {
         return res.status(400).send('Auth error: Missing code or state')
     }

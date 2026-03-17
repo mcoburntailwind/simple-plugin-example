@@ -21,6 +21,8 @@
 // see more details at https://jackhenry.dev/open-api-docs/plugins/getting-started/
 
 const express = require('express')
+const https = require('https')
+const fs = require('fs')
 const app = express()
 
 const config = require('./config')
@@ -41,6 +43,11 @@ app.get('/static', (req, res) => {
     res.render('pages/static')
 })
 
-app.listen(config.app_port, () => {
-    console.log(`App running at http://localhost:${config.app_port}`)
+const options = {
+    key: fs.readFileSync('key.pem'),
+    cert: fs.readFileSync('cert.pem')
+}
+
+https.createServer(options, app).listen(config.app_port, () => {
+    console.log(`App running at https://localhost:${config.app_port}`)
 })
